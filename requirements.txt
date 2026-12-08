@@ -1,0 +1,7 @@
+google-genai>=1.30
+pandas
+numpy
+scipy
+matplotlib
+requests
+python-dotenv

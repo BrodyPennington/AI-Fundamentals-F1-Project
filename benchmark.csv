@@ -1,0 +1,35 @@
+id,category,question,answer_type,answer,aliases,tolerance,expected_tools,notes
+Q01,race_results,Who won the 2024 Bahrain Grand Prix?,driver,VER,Verstappen|Max Verstappen,,get_race_results,
+Q02,race_results,Which driver finished third in the 2023 Spanish Grand Prix?,driver,RUS,Russell|George Russell,,get_race_results,
+Q03,race_results,How many championship points did the driver who finished second at the 2024 Hungarian Grand Prix score in that race?,integer,18,,,get_race_results,
+Q04,race_results,Which team won the 2024 Italian Grand Prix?,team,Ferrari,Scuderia Ferrari,,get_race_results,
+Q05,race_results,"Who finished 10th, taking the last points-paying position, at the 2023 Bahrain Grand Prix?",driver,ALB,Albon|Alexander Albon,,get_race_results,
+Q06,qualifying,Who set the fastest lap in qualifying for the 2024 Monaco Grand Prix?,driver,LEC,Leclerc|Charles Leclerc,,get_qualifying_results|get_fastest_lap,
+Q07,qualifying,What was the fastest lap time set in qualifying for the 2023 Japanese Grand Prix?,number,88.877,,0.01,get_qualifying_results|get_fastest_lap,= 1:28.877 by VER; answer stored in seconds
+Q08,qualifying,Which driver set the fastest qualifying lap at the 2024 British Grand Prix?,driver,RUS,Russell|George Russell,,get_qualifying_results|get_fastest_lap,
+Q09,qualifying,"In qualifying for the 2024 Bahrain Grand Prix, by how many seconds was the fastest driver's best lap quicker than the second-fastest driver's best lap?",number,0.014,,0.002,get_qualifying_results,LEC 1:29.165 vs VER 1:29.179
+Q10,fastest_lap,Who set the fastest lap of the race at the 2024 Spanish Grand Prix?,driver,NOR,Norris|Lando Norris,,get_fastest_lap,
+Q11,fastest_lap,On which lap number was the fastest lap of the 2023 Abu Dhabi Grand Prix race set?,integer,45,,,get_fastest_lap,VER 1:26.993
+Q12,fastest_lap,What was the fastest lap time of the 2024 Austrian Grand Prix race?,number,67.694,,0.01,get_fastest_lap,= 1:07.694 by ALO; answer stored in seconds
+Q13,fastest_lap,Which driver set the fastest lap during the 2024 Abu Dhabi Grand Prix race?,driver,MAG,Magnussen|Kevin Magnussen,,get_fastest_lap,
+Q14,standings,How many points did the 2023 Formula 1 World Drivers' Champion finish the season with?,integer,575,,,get_driver_standings,Max Verstappen
+Q15,standings,How many races did the 2024 Constructors' Champion win that season?,integer,6,,,get_constructor_standings,McLaren
+Q16,standings,Which driver finished third in the 2024 Drivers' Championship?,driver,LEC,Leclerc|Charles Leclerc,,get_driver_standings,
+Q17,standings,Which team finished second in the 2023 Constructors' Championship?,team,Mercedes,Mercedes-AMG|Mercedes AMG,,get_constructor_standings,
+Q18,tire_degradation,"Using a linear fit of his clean laps, what was Max Verstappen's tire degradation rate during his third stint at the 2024 Bahrain Grand Prix, in seconds per lap?",number,0.0335,,0.001,analyze_tire_degradation,"VER (the race winner), stint 3, laps 39-57"
+Q19,tire_degradation,"Using a linear fit of his clean laps, what was Max Verstappen's tire degradation rate during his first stint at the 2023 Spanish Grand Prix, in seconds per lap?",number,-0.0193,,0.001,analyze_tire_degradation,"VER (the race winner), stint 1, laps 2-25"
+Q20,tire_degradation,"Using a linear fit of his clean laps, what was Lando Norris's tire degradation rate during his second stint at the 2024 Hungarian Grand Prix, in seconds per lap?",number,0.0448,,0.001,analyze_tire_degradation,"NOR (the runner-up), stint 2, laps 19-44"
+Q21,tire_degradation,"Using a linear fit of his clean laps, what was Charles Leclerc's tire degradation rate during his second stint at the 2024 Italian Grand Prix, in seconds per lap?",number,-0.0083,,0.001,analyze_tire_degradation,"LEC (the race winner), stint 2, laps 17-53"
+Q22,tire_degradation,"At the 2024 Bahrain Grand Prix, in which stint (1, 2, 3, ...) did race winner Max Verstappen have the highest tire degradation rate in seconds per lap?",integer,2,,,analyze_tire_degradation,"{1: 0.0317, 2: 0.0608, 3: 0.0335}"
+Q23,driver_comparison,"At the 2024 Bahrain Grand Prix, was the difference in clean-lap race pace between Max Verstappen and Sergio Pérez statistically significant at p < 0.05?",yesno,No,,,compare_drivers_stats,p=0.065
+Q24,driver_comparison,"At the 2023 Spanish Grand Prix, how many seconds per lap separated the mean clean race lap times of Max Verstappen and Lewis Hamilton?",number,0.27,,0.002,compare_drivers_stats,79.207 vs 79.477
+Q25,driver_comparison,"At the 2024 Austrian Grand Prix, who had the faster mean clean race lap time: George Russell or Oscar Piastri?",driver,RUS,Russell|George Russell,,compare_drivers_stats,70.428 vs 70.462
+Q26,driver_comparison,"At the 2024 Italian Grand Prix, was the difference in clean-lap race pace between Charles Leclerc and Lando Norris statistically significant at p < 0.05?",yesno,No,,,compare_drivers_stats,p=0.0516
+Q27,strategy,Which driver had the fastest average clean-lap pace over a single stint at the 2024 Bahrain Grand Prix (stints with at least 5 clean laps)?,driver,VER,Verstappen|Max Verstappen,,get_stint_summary,"stint 3, avg 94.685 s, laps 38-57"
+Q28,strategy,How many pit stops did the winner of the 2024 Hungarian Grand Prix make?,integer,2,,,get_race_results;get_pit_stops|get_stint_summary|get_driver_laps,PIA
+Q29,strategy,Which driver had the fastest average clean-lap pace in their first stint at the 2023 Abu Dhabi Grand Prix (stints with at least 5 clean laps)?,driver,VER,Verstappen|Max Verstappen,,get_stint_summary,avg 90.545 s
+Q30,strategy,Which driver completed the longest single stint (most laps without pitting) at the 2024 Italian Grand Prix?,driver,RIC,Ricciardo|Daniel Ricciardo,,get_stint_summary|get_pit_stops,"42 laps, stint 2"
+Q31,strategy,Which driver had the shortest pit stop (time in the pit lane) at the 2024 Italian Grand Prix?,driver,PIA,Piastri|Oscar Piastri,,get_pit_stops,23.793 s on lap 16
+Q32,strategy,"At the 2023 Spanish Grand Prix, what was the average clean-lap time, in seconds, of the fastest single stint by any driver (stints with at least 5 clean laps)?",number,77.624,,0.01,get_stint_summary,VER stint 3
+Q33,strategy_planning,"Using the pit strategy simulator with its default settings, how many pit stops does the fastest strategy for the 2024 Hungarian Grand Prix use?",integer,2,,,simulate_pit_strategy,"pit laps [23, 46], next best +5.9 s"
+Q34,strategy_planning,"Using the pit strategy simulator with its default settings for the 2023 Spanish Grand Prix, on which lap should the first stop of the best two-stop strategy be made?",integer,22,,,simulate_pit_strategy,"pit laps [22, 44]"
